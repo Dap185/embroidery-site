@@ -16,7 +16,9 @@ const IMAGES_TAB = "Images";
 
 // Run this once. It is safe to run again: it never deletes rows from the Artwork tab.
 function setUp() {
-  const artworkTab = getOrCreateTab(ARTWORK_TAB, ["Image", "Title", "Year", "Description"]);
+  // Sorting Year is only for sorting the sheet. Printed Year is what the website shows,
+  // so it can be an estimate like "2010s" or a range like "2008–2009".
+  const artworkTab = getOrCreateTab(ARTWORK_TAB, ["Image", "Artist", "Title", "Sorting Year", "Printed Year", "Description"]);
   const imagesTab = getOrCreateTab(IMAGES_TAB, ["Path", "ID"]);
 
   // The dropdown in the Image column offers every path in the Images tab

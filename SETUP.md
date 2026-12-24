@@ -78,7 +78,7 @@ Leave the sheet empty. The script in the next step creates the tabs and columns.
 
 You should now see:
 
-- An **Artwork** tab with the columns Image, Title, Year and Description. The Image column has a dropdown.
+- An **Artwork** tab with the columns Image, Artist, Title, Sorting Year, Printed Year and Description. The Image column has a dropdown.
 - An **Images** tab listing the files in your folder. The script manages this tab, so don't edit it.
 - An **Artwork** menu, to the right of **Help**.
 
@@ -190,11 +190,17 @@ Reference: [GitHub's custom domain guide](https://docs.github.com/en/pages/confi
 
 1. Drop the image into the Drive folder. Subfolders work too, and show up as `2024/boat.jpg`.
 2. Wait up to 10 minutes, or choose **Artwork → Update image list** in the sheet.
-3. In the Artwork tab, pick the image from the dropdown. Title, year and description are all optional.
+3. In the Artwork tab, pick the image from the dropdown. The other columns are all optional:
+   - **Artist** appears on its own line above the title.
+   - **Printed Year** is the year exactly as the site shows it, so it can be an estimate or a range, like `2010s`, `c. 1995` or `2008–2009`.
+   - **Sorting Year** is a plain year that the site never shows. It's only for sorting the sheet (see below). For an estimate, pick a year in the middle, such as `2015` for `2010s`.
+   - **Title** and **Description** appear as before.
 
 The change appears the next time the page is loaded. You don't need to publish anything.
 
 **Change the order.** The site follows the order of the rows. Drag a row by its number to move it.
+
+To put everything in date order, right-click the letter above the Sorting Year column and choose **Sort sheet A to Z** (oldest first) or **Sort sheet Z to A** (newest first). The header row stays where it is. Rows without a sorting year go to the bottom. Sorting is a one-time rearrangement: after adding a new artwork, sort again or drag it into place.
 
 **Remove an artwork.** Delete its row. The image can stay in Drive.
 

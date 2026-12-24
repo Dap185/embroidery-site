@@ -86,7 +86,12 @@ body {
 }
 
 
-/* ---------- Title, year and description (gallery and viewer) ---------- */
+/* ---------- Artist, title, year and description (gallery and viewer) ---------- */
+
+/* The artist goes on its own line, above the title and year */
+.artist {
+  display: block;
+}
 
 .title {
   font-style: italic;

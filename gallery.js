@@ -52,10 +52,10 @@ async function loadArtworks() {
 }
 
 // Turns rows of cells into objects named after the header row, for example
-// { image: "boat.jpg", title: "Boat", year: "2024", description: "" }
+// { image: "boat.jpg", artist: "Ann Lee", title: "Boat", "sorting year": "2015", "printed year": "2010s", description: "" }
 function rowsToObjects(rows = []) {
   const [headerRow = [], ...otherRows] = rows;
-  const names = headerRow.map((header) => header.trim().toLowerCase());
+  const names = headerRow.map((header) => header.trim().replace(/\s+/g, " ").toLowerCase());
 
   return otherRows.map((row) =>
     Object.fromEntries(names.map((name, column) => [name, (row[column] ?? "").trim()]))
@@ -73,6 +73,13 @@ function imageUrl(artwork, width) {
 
 function altText(artwork) {
   return artwork.title || artwork.description || "Untitled artwork";
+}
+
+// The year as it should be written, like "2010s" or "2008–2009", from the Printed Year column.
+// The Sorting Year column is only for sorting the sheet, so the site doesn't use it.
+// Sheets made before Printed Year existed have a Year column instead.
+function printedYear(artwork) {
+  return artwork["printed year"] || artwork.year;
 }
 
 // Gives each artwork its own link, based on its image path: example.com/#boat.jpg
@@ -104,8 +111,9 @@ function createGalleryItem(artwork) {
   image.srcset = [400, 800, 1200, 1600].map((width) => `${imageUrl(artwork, width)} ${width}w`).join(", ");
   image.src = imageUrl(artwork, 800);
 
+  setText(item.querySelector(".artist"), artwork.artist);
   setText(item.querySelector(".title"), artwork.title);
-  setText(item.querySelector(".year"), artwork.year);
+  setText(item.querySelector(".year"), printedYear(artwork));
 
   return item;
 }
@@ -129,10 +137,11 @@ function updateViewer() {
   viewerImage.src = imageUrl(artwork, 2000);
   viewerImage.alt = altText(artwork);
 
+  setText(viewerCaption.querySelector(".artist"), artwork.artist);
   setText(viewerCaption.querySelector(".title"), artwork.title);
-  setText(viewerCaption.querySelector(".year"), artwork.year);
+  setText(viewerCaption.querySelector(".year"), printedYear(artwork));
   setText(viewerCaption.querySelector(".description"), artwork.description);
-  viewerCaption.hidden = !artwork.title && !artwork.year && !artwork.description;
+  viewerCaption.hidden = !artwork.artist && !artwork.title && !printedYear(artwork) && !artwork.description;
 
   if (!viewer.open) viewer.showModal();
   viewer.scrollTop = 0;

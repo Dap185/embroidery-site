@@ -25,12 +25,12 @@
   </main>
 
 
-  <!-- One artwork in the gallery. The title and year are left out if they are blank in the sheet. -->
+  <!-- One artwork in the gallery. The artist, title and year are left out if they are blank in the sheet. -->
   <template id="artwork-template">
     <li class="artwork">
       <a class="artwork-link">
         <img class="artwork-image" loading="lazy">
-        <p class="artwork-caption"><span class="title"></span><span class="year"></span></p>
+        <p class="artwork-caption"><span class="artist"></span><span class="title"></span><span class="year"></span></p>
       </a>
     </li>
   </template>
@@ -47,16 +47,12 @@
     <div class="viewer-content">
       <img class="viewer-image" id="viewer-image">
       <div class="viewer-caption" id="viewer-caption">
-        <p><span class="title"></span><span class="year"></span></p>
+        <p><span class="artist"></span><span class="title"></span><span class="year"></span></p>
         <p class="description"></p>
       </div>
     </div>
   </dialog>
 
-
-  <!-- Grey placeholder images, used until config.js is filled in.
-       Once your sheet is connected you can delete this line and the "sample" folder. -->
-  <script src="sample/sample.js"></script>
 
   <script src="config.js"></script>
   <script src="gallery.js"></script>
