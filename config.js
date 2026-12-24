@@ -8,10 +8,10 @@
 
 const CONFIG = {
   // PLACEHOLDER: the long code in the sheet's address, between /d/ and /edit
-  SHEET_ID: "YOUR_SHEET_ID",
+  SHEET_ID: "1aMek-LFY0VTnODktNf6Xtf2asL-vieU3OXIkcXNCTWI",
 
   // PLACEHOLDER: the API key from Google Cloud
-  API_KEY: "YOUR_API_KEY",
+  API_KEY: "AIzaSyAwaQ4spSv-jL1q-F-VELbYFCr9PMmQxDU",
 
   // The names of the two tabs in the sheet
   ARTWORK_TAB: "Artwork",
