@@ -7,7 +7,7 @@
 */
 
 // PLACEHOLDER: the code at the end of the Drive folder's address, after /folders/
-const FOLDER_ID = "YOUR_DRIVE_FOLDER_ID";
+const FOLDER_ID = "1SH4f8JzOpLfYYJlutYrM1lq93Fl39GmU";
 
 // These must match the tab names in config.js
 const ARTWORK_TAB = "Artwork";
